@@ -1,6 +1,7 @@
 import express from "express";
 import jwt from "jsonwebtoken";
 import bcrypt from "bcrypt";
+import { validationResult } from "express-validator";
 
 import UserModel from "../modules/User.js";
 
@@ -44,7 +45,7 @@ export const register = async (req, res) => {
     } catch (err) {
         res.status(500).json(
             {
-                message: "REgistration field! ERROR"
+                message: err.message,
             }
         )
     }

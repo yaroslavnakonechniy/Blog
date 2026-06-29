@@ -5,7 +5,7 @@ export const createPost = async (req, res) => {
 
         const doc = new PostModel({
             title: req.body.title,
-            text: req.body.title,
+            text: req.body.text,
             imageUrl: req.body.imageUrl,
             tags: req.body.tags,
             user: req.userId,
@@ -17,6 +17,97 @@ export const createPost = async (req, res) => {
     } catch (err) {
         res.status(500).json({
             message: "Can not CREATE POST!"
+        });
+    }
+};
+
+export const getAllPost = async (req, res) => {
+    try {
+        const posts = await PostModel.find().populate('user').exec();
+
+        res.json(posts);
+
+    } catch (err) {
+        res.status(500).json({
+            message: "Posts NOT found!"
+        });
+    }
+};
+
+export const getOnePost = async (req, res) => {
+  try {
+    const postId = req.params.id;
+
+    const doc = await PostModel.findOneAndUpdate(
+      { _id: postId },
+      { $inc: { viewsCount: 1 } },
+      { new: true } // або returnDocument: "after"
+    );
+
+    if (!doc) {
+      return res.status(404).json({
+        message: "Post NOT found!",
+      });
+    }
+
+    res.json(doc);
+  } catch (err) {
+    console.log(err);
+
+    res.status(500).json({
+      message: "The server did not save your request!",
+    });
+  }
+};
+
+export const removePost = async (req, res) => {
+    try {
+        const postId = req.params.id;
+
+        const doc = await PostModel.findByIdAndDelete(postId);
+
+        if (!doc) {
+            return res.status(404).json({
+                message: "Post NOT found!",
+            });
+        }
+
+        res.json({
+            success: true,
+        });
+
+    } catch (err) {
+        res.status(500).json({
+            message: "The server did not delete your request!",
+        });
+    }
+};
+
+export const updatePost = async (req, res) => {
+    try {
+        const postId = req.params.id;
+
+        await PostModel.updateOne(
+            {
+                _id: postId,
+            },
+            {
+                title: req.body.title,
+                text: req.body.text,
+                imageUrl: req.body.imageUrl,
+                tags: req.body.tags,
+                user: req.userId,
+            }
+        );
+
+        res.json({
+            success: true,
+        });
+
+
+    } catch (err) {
+        res.status(500).json({
+            message: "Cannot update POST!",
         });
     }
 };
