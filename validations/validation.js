@@ -5,7 +5,7 @@ export const registerValidation = [
     body('password', 'Password must be long then 5 symbols').isLength({min: 5}),
     body('fullName', 'FullName must be long then 5 symbols').isLength({min: 5}),
     //body('avatarUrl', 'AvatarUrl does not url').optional().isURL(),
-    body('avatarUrl', 'AvatarUrl does not url').isLength({min: 5}),,
+    body('avatarUrl', 'AvatarUrl does not url').isLength({min: 5}),
 ];
 
 export const loginValidation = [

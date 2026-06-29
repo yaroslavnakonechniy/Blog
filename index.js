@@ -6,7 +6,7 @@ import { registerValidation, loginValidation, postCreateValidation } from "./val
 
 import checkAuth from "./utils/checkAuth.js";
 import { register, login, getMe } from "./controllers/UserController.js";
-import { createPost } from "./controllers/PostController.js";
+import { createPost, getAllPost, getOnePost, removePost, updatePost } from "./controllers/PostController.js";
 
 const DB_NAME = 'blog';
 const DB_USER_NAME = 'yaroslav99n_db_user';
@@ -29,11 +29,15 @@ app.post("/auth/registration", registerValidation, register);
 
 app.get("/auth/me", checkAuth, getMe);
 
-app.post("/posts", postCreateValidation,  createPost);
+app.get("/posts", getAllPost);
+app.get("/posts/:id", getOnePost);
+app.post("/posts", checkAuth, postCreateValidation,  createPost);
+app.delete("/posts/:id", checkAuth, removePost);
+app.patch("/posts/:id", checkAuth, updatePost);
 
 app.listen(3000, (err) => {
     if(err) {
-        return console.log('erroe');
+        return console.log('error');
     }
 
     console.log('SServer OK!');
