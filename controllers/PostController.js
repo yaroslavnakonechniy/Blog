@@ -21,7 +21,7 @@ export const createPost = async (req, res) => {
     }
 };
 
-export const getAllPost = async (req, res) => {
+export const getAllPosts = async (req, res) => {
     try {
         const posts = await PostModel.find().populate('user').exec();
 
