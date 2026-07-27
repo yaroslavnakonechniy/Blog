@@ -1,6 +1,7 @@
 import express from "express";
 import mongoose from "mongoose";
 import multer from "multer";
+import cors from "cors";
 
 import { registerValidation, loginValidation, postCreateValidation } from "./validations/validation.js";
 import { UserController, PostController } from "./controllers/index.js";
@@ -35,7 +36,8 @@ const storage = multer.diskStorage({
 const upload = multer({ storage });
 
 app.use(express.json());
-
+app.use(cors());
+console.log("START BACKEND");
 app.post("/auth/login", loginValidation, handleValidationErrors, UserController.login);
 app.post("/auth/registration", registerValidation, handleValidationErrors, UserController.register);
 app.get("/auth/me", checkAuth, UserController.getMe);
@@ -53,17 +55,13 @@ app.post("/upload", checkAuth, upload.single("image"), (req, res) => {
         url: `http://localhost:3000/uploads/${req.file.filename}`,
     });
 });
-
+console.log("REGISTER /posts");
 app.get("/posts", PostController.getAllPosts);
 app.get("/posts/:id", PostController.getOnePost);
 app.post("/posts", checkAuth, postCreateValidation, handleValidationErrors, PostController.createPost);
 app.delete("/posts/:id", checkAuth, PostController.removePost);
 app.patch("/posts/:id", checkAuth, handleValidationErrors, PostController.updatePost);
 
-app.listen(3000, (err) => {
-    if(err) {
-        return console.log('error');
-    }
-
+app.listen(4444, (err) => {
     console.log('SServer OK!');
 });
