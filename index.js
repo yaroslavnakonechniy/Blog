@@ -4,8 +4,7 @@ import multer from "multer";
 
 import { registerValidation, loginValidation, postCreateValidation } from "./validations/validation.js";
 import { UserController, PostController } from "./controllers/index.js";
-import checkAuth from "./utils/checkAuth.js";
-import handleValidationErrors from "./utils/handleValidationErrors.js";
+import { checkAuth, handleValidationErrors } from "./utils/index.js";
 
 const DB_NAME = 'blog';
 const DB_USER_NAME = 'yaroslav99n_db_user';
