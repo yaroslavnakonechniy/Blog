@@ -7,7 +7,7 @@ export const createPost = async (req, res) => {
             title: req.body.title,
             text: req.body.text,
             imageUrl: req.body.imageUrl,
-            tags: req.body.tags,
+            tags: req.body.tags.split(","),
             user: req.userId,
         });
 
@@ -41,8 +41,8 @@ export const getOnePost = async (req, res) => {
     const doc = await PostModel.findOneAndUpdate(
       { _id: postId },
       { $inc: { viewsCount: 1 } },
-      { new: true } // або returnDocument: "after"
-    );
+      { new: true }, // або returnDocument: "after"
+    ).populate('user');
 
     if (!doc) {
       return res.status(404).json({
@@ -95,7 +95,7 @@ export const updatePost = async (req, res) => {
                 title: req.body.title,
                 text: req.body.text,
                 imageUrl: req.body.imageUrl,
-                tags: req.body.tags,
+                tags: req.body.tags.split(","),
                 user: req.userId,
             }
         );
@@ -108,6 +108,21 @@ export const updatePost = async (req, res) => {
     } catch (err) {
         res.status(500).json({
             message: "Cannot update POST!",
+        });
+    }
+};
+
+export const getLastTags = async (req, res) => {
+    try {
+        const posts = await PostModel.find().limit(5).exec();
+
+        const tags = posts.map(obj => obj.tags).flat().slice(0, 5);
+
+        res.json(tags);
+
+    } catch (err) {
+        res.status(500).json({
+            message: "Posts NOT found!"
         });
     }
 };

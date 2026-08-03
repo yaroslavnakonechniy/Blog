@@ -57,10 +57,12 @@ app.post("/upload", checkAuth, upload.single("image"), (req, res) => {
 });
 console.log("REGISTER /posts");
 app.get("/posts", PostController.getAllPosts);
+app.get("/posts/tags", PostController.getLastTags);
 app.get("/posts/:id", PostController.getOnePost);
 app.post("/posts", checkAuth, postCreateValidation, handleValidationErrors, PostController.createPost);
 app.delete("/posts/:id", checkAuth, PostController.removePost);
 app.patch("/posts/:id", checkAuth, handleValidationErrors, PostController.updatePost);
+app.get("/tags", PostController.getLastTags);
 
 app.listen(4444, (err) => {
     console.log('SServer OK!');
